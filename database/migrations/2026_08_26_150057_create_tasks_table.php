@@ -20,10 +20,12 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
             $table->boolean('completed')->default(false);
-            $table->integer('priority')->default(0);
+            $table->unsignedTinyInteger('priority')->default(0);
 
             $table->timestamps();
         });
+
+        DB::statement('ALTER TABLE tasks ADD CONSTRAINT chk_priority CHECK (priority BETWEEN 0 AND 3)');
     }
 
     /**
