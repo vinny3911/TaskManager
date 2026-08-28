@@ -1,0 +1,1 @@
+{{-- Template Blade file for the application --}}
