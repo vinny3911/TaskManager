@@ -6,14 +6,11 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    public function __construct()
+    public function listing(Request $request)
     {
-        // Ainda sem implementação
-    }
+        $tasks = $request->user()->tasks;
 
-    public function listing()
-    {
-        return view('tasks-list');
+        return view('task-list', ['tasks' => $tasks]);
     }
 
     public function create()

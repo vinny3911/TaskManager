@@ -6,6 +6,11 @@
     <title>Lista de Tarefas</title>
 </head>
 <body>
-    Aqui estarão as tarefas do usuário autenticado
+    <h1>Lista de Tarefas</h1>
+    <ul>
+        @foreach ($tasks as $task)
+            <li>{{ $task->title }}</li>
+        @endforeach
+    </ul>
 </body>
 </html>
